@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "VT323", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Press Start 2P", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  @apply bg-black text-white font-sans;
+  margin: 0;
+  overflow-x: hidden; /* Prevent horizontal scroll with glitches */
+}
+
+/* Glitch Core Animation */
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 2px); }
+  20% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+  40% { clip-path: inset(50% 0 30% 0); transform: translate(-2px, 0); }
+  60% { clip-path: inset(20% 0 60% 0); transform: translate(2px, 2px); }
+  80% { clip-path: inset(90% 0 2% 0); transform: translate(-2px, -2px); }
+  100% { clip-path: inset(30% 0 50% 0); transform: translate(0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(25% 0 50% 0); transform: translate(2px, -2px); }
+  20% { clip-path: inset(60% 0 20% 0); transform: translate(-2px, 2px); }
+  40% { clip-path: inset(10% 0 80% 0); transform: translate(2px, 0); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, -2px); }
+  80% { clip-path: inset(40% 0 40% 0); transform: translate(2px, 2px); }
+  100% { clip-path: inset(70% 0 20% 0); transform: translate(0); }
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 #FF00FF;
+  animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -2px 0 #00FFFF;
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+/* Static Noise Background */
+@keyframes noise-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5px, -5px); }
+  20% { transform: translate(5px, 5px); }
+  30% { transform: translate(-10px, 5px); }
+  40% { transform: translate(10px, -5px); }
+  50% { transform: translate(-5px, 10px); }
+  60% { transform: translate(5px, -10px); }
+  70% { transform: translate(-10px, -10px); }
+  80% { transform: translate(10px, 10px); }
+  90% { transform: translate(0px, 5px); }
+}
+
+.static-noise-overlay {
+  position: fixed;
+  top: -50px; left: -50px; right: -50px; bottom: -50px;
+  background-image: repeating-radial-gradient(circle at 17% 32%, transparent, transparent 1px, rgba(0, 255, 255, 0.05) 1px, rgba(0, 255, 255, 0.05) 2px),
+                    repeating-radial-gradient(circle at 83% 68%, transparent, transparent 1px, rgba(255, 0, 255, 0.05) 1px, rgba(255, 0, 255, 0.05) 2px);
+  background-size: 15px 15px;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 100;
+  animation: noise-shift 0.2s infinite steps(2);
+}
+
+/* Screen Tearing effect container */
+@keyframes tear {
+  0%, 5% { transform: translateX(0); }
+  5.5% { transform: translateX(-5px) skewX(20deg); filter: hue-rotate(90deg); }
+  6% { transform: translateX(10px) skewX(-20deg); filter: hue-rotate(-90deg); }
+  6.5%, 100% { transform: translateX(0); filter: hue-rotate(0deg); }
+}
+
+.screen-tear {
+  animation: tear 8s infinite linear;
+}
+
+/* CRT Scanline */
+@keyframes crt-scanline {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+.crt-scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 6px;
+  background: rgba(0, 255, 255, 0.3);
+  opacity: 0.6;
+  border-bottom: 2px solid rgba(255, 0, 255, 0.5);
+  animation: crt-scanline 4s linear infinite;
+  pointer-events: none;
+  z-index: 101;
+}
